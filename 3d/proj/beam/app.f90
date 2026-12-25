@@ -291,8 +291,8 @@ contains
     vti  = v_thi
     r(1) = mass_ratio
     r(2) = 1d0
-    q(1) = +sqrt(r(1)/(4d0*pi*n0))*wpi
-    q(2) = -sqrt(r(2)/(4d0*pi*n0))*wpe
+    q(1) = +sqrt(r(1)/(4d0*pi*n0/delx**3))*wpi
+    q(2) = -sqrt(r(2)/(4d0*pi*n0/delx**3))*wpe
     b0   = r(1)*c/q(1)*wgi
 
     np2(nys:nye,nzs:nze,1:nsp) = n0*(nxge-nxgs+1)
@@ -332,7 +332,7 @@ contains
                      mnpr,ncomw,opsum,nerr,                         &
                      delx,delt,c,q,r,gfac)
     call sort__init(ndim,np,nsp, &
-                    nxgs,nxge,nygs,nyge,nzgs,nzge,nys,nye,nzs,nze)
+                    nxgs,nxge,nygs,nyge,nzgs,nzge,nys,nye,nzs,nze,delx)
     call io__init(ndim,np,nsp,                                   &
                   nxgs,nxge,nygs,nyge,nzgs,nzge,nys,nye,nzs,nze, &
                   nproc,nproc_j,nproc_k,nrank,delx,delt,c,q,r,datadir)
@@ -518,8 +518,8 @@ contains
     do isp = 1, nsp
       energy_l(isp) = vene(isp)
     enddo
-    energy_l(nsp+1) = efield / (8d0*pi)
-    energy_l(nsp+2) = bfield / (8d0*pi)
+    energy_l(nsp+1) = efield / (8d0*pi) * delx**3
+    energy_l(nsp+2) = bfield / (8d0*pi) * delx**3
     call MPI_Reduce(energy_l, energy_g, nsp+2, mnpr, opsum, 0, ncomw, nerr)
 
     if( nrank == 0 ) then

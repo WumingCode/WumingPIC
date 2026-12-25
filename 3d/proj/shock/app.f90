@@ -334,8 +334,8 @@ contains
     vti  = v_thi
     r(1) = mass_ratio
     r(2) = 1.0d0
-    q(1) =+sqrt(gam0*r(1)/(4*pi*n0))*wpi
-    q(2) =-sqrt(gam0*r(2)/(4*pi*n0))*wpe
+    q(1) =+sqrt(gam0*r(1)/(4*pi*n0/delx**3))*wpi
+    q(2) =-sqrt(gam0*r(2)/(4*pi*n0/delx**3))*wpe
     b0   = r(1)*c/q(1)*wgi*gam0
 
     ! number of particles
@@ -380,7 +380,7 @@ contains
                      mnpr,ncomw,opsum,nerr,                         &
                      delx,delt,c,q,r,gfac)
     call sort__init(ndim,np,nsp, &
-                    nxgs,nxge,nygs,nyge,nzgs,nzge,nys,nye,nzs,nze)
+                    nxgs,nxge,nygs,nyge,nzgs,nzge,nys,nye,nzs,nze,delx)
     call io__init(ndim,np,nsp,                                   &
                   nxgs,nxge,nygs,nyge,nzgs,nzge,nys,nye,nzs,nze, &
                   nproc,nproc_j,nproc_k,nrank,delx,delt,c,q,r,datadir)
@@ -753,7 +753,7 @@ contains
     !
 
     ! * number of particles injected into the entire system
-    pflux = n0*abs(v0)*delt*delx*(nyge-nygs+1)*(nzge-nzgs+1)
+    pflux = n0*abs(v0)*delt/delx*(nyge-nygs+1)*(nzge-nzgs+1)
     nginj = int(pflux)
     if( uniform_rand() < pflux-int(pflux) ) then
       nginj = nginj+1

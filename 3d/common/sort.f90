@@ -8,15 +8,17 @@ module sort
 
   logical, save :: is_init = .false.
   integer, save :: ndim, np, nsp, nxgs, nxge, nygs, nyge, nzgs, nzge, nys, nye, nzs, nze
+  real(8), save :: d_delx
 
 
 contains
 
 
-  subroutine sort__init(ndim_in,np_in,nsp_in,nxgs_in,nxge_in,nygs_in,nyge_in,nzgs_in,nzge_in,nys_in,nye_in,nzs_in,nze_in)
+  subroutine sort__init(ndim_in,np_in,nsp_in,nxgs_in,nxge_in,nygs_in,nyge_in,nzgs_in,nzge_in,nys_in,nye_in,nzs_in,nze_in,delx_in)
 
     integer, intent(in) :: ndim_in, np_in, nsp_in
     integer, intent(in) :: nxgs_in, nxge_in, nygs_in, nyge_in, nzgs_in, nzge_in, nys_in, nye_in, nzs_in, nze_in
+    real(8), intent(in) :: delx_in
 
     ndim = ndim_in
     np   = np_in
@@ -31,6 +33,8 @@ contains
     nye  = nye_in
     nzs  = nzs_in
     nze  = nze_in
+
+    d_delx = 1d0/delx_in
 
     is_init = .true.
 
@@ -62,7 +66,7 @@ contains
         cnt(nxs:nxe) = 0
 
         do ii=1,np2(j,k,isp)
-          i = int(up(1,ii,j,k,isp))
+          i = int(up(1,ii,j,k,isp)*d_delx)
           cnt(i) = cnt(i)+1
         enddo
 
@@ -74,7 +78,7 @@ contains
         enddo
 
         do ii=1,np2(j,k,isp)
-          i = int(up(1,ii,j,k,isp))
+          i = int(up(1,ii,j,k,isp)*d_delx)
           gp(1:ndim,sum_cnt(i)+1,j,k,isp) = up(1:ndim,ii,j,k,isp)
           sum_cnt(i) = sum_cnt(i)+1
         enddo
