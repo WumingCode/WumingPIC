@@ -212,7 +212,7 @@ via a script `json2hdf5.py` which is located in `python/` directory.
 For instance in the working directory,
 
 ```bash
-$ python ../../../python/json2hdf5.py *.json
+$ python3 ../../../python/json2hdf5.py *.json
 ```
 
 will process all JSON files in the current directory and generate HDF5 format

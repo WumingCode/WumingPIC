@@ -1,5 +1,5 @@
 # For batch execution on a headless machine, run as
-# $ MPLBACKEND=agg python plot_sample.py
+# $ MPLBACKEND=agg python3 plot_sample.py
 
 #load modules
 import numpy as np
