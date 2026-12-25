@@ -11,7 +11,7 @@ default: $(OBJS)
 	cp $(MODS) $(WM_INCLUDE)
 
 test: $(EXES)
-	python unittest.py
+	python3 unittest.py
 
 mpiio_test1: mpiio_test1.o mpiio_test.o mpiio.o
 	$(FC) -o $@ $^

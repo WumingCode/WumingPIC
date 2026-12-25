@@ -46,5 +46,5 @@ in the top directory, following parameters can be specified.
 For a quicklook, run the script `plot_sample.py` as
 
 ```bash
-$ python plot_sample.py
+$ python3 plot_sample.py
 ```
