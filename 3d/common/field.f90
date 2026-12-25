@@ -50,7 +50,8 @@ contains
     c     = c_in
     allocate(q(nsp))
     allocate(r(nsp))
-    q     = q_in
+    ! CHARGE DENSITY OF A PARTICLE SPREAD OVER A CELL, USED FOR THE CURRENT DEPOSITION
+    q     = q_in/delx**3
     r     = r_in
     gfac  = gfac_in
 

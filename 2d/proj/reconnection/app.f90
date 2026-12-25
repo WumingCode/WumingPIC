@@ -294,7 +294,7 @@ contains
     lcs = lcs * c/wpi
 
     ! MAXIMUM NUMBER OF PARTICLES IN EACH CELL IN Y, WITH A MARGIN
-    np = int(np_margin * (nbg*(nxge-nxgs) + ncs*2*lcs))
+    np = int(np_margin * (nbg*(nxge-nxgs) + ncs*2*lcs/delx))
 
     ! allocate memory and initialize everything by zero
     allocate(np2(nys:nye,nsp))
@@ -311,7 +311,7 @@ contains
     mom    = 0
 
     ! NUMBER OF PARTICLES IN EACH CELL IN Y
-    np2(nys:nye,1:nsp) = nbg*(nxge-nxgs) + ncs*2*lcs
+    np2(nys:nye,1:nsp) = nbg*(nxge-nxgs) + ncs*2*lcs/delx
    
     ! initialize modules
     call bc__init( &
@@ -324,7 +324,7 @@ contains
          & ndim, np, nsp, nxgs, nxge, nygs, nyge, nys, nye, &
          & mnpr, ncomw, opsum, nerr, delx, delt, c, q, r, gfac)
     call sort__init( &
-         & ndim, np, nsp, nxgs, nxge, nygs, nyge, nys, nye)
+         & ndim, np, nsp, nxgs, nxge, nygs, nyge, nys, nye, delx)
     call io__init( &
          & ndim, np, nsp, nxgs, nxge, nygs, nyge, nys, nye, &
          & nproc, nrank, delx, delt, c, q, r, datadir)
@@ -383,7 +383,7 @@ contains
     ! localized perturbation given by the flux function: Bx = d(psi)/dy, By = -d(psi)/dx
     psi_pert(x,y) = -2*e1*b0*lcs * exp(-((x-x0)**2+(y-y0)**2)/(2*lcs)**2)
     ! density
-    density(x) = ncs * cosh((x-x0)/lcs)**(-2) + nbg
+    density(x) = ( ncs * cosh((x-x0)/lcs)**(-2) + nbg )/delx**2
     ! current from Ampere's law jz = c/(4*pi)*(rot B)_z: jz_0 > 0, while jz_1 < 0
     jz(x,y)    = &
          +     c*b0/(4*pi*lcs) * cosh((x-x0)/lcs)**(-2) &
@@ -571,8 +571,8 @@ contains
     do isp = 1, nsp
        energy_l(isp) = vene(isp)
     end do
-    energy_l(nsp+1) = efield / (8*pi)
-    energy_l(nsp+2) = bfield / (8*pi)
+    energy_l(nsp+1) = efield / (8*pi) * delx**2
+    energy_l(nsp+2) = bfield / (8*pi) * delx**2
     call MPI_Reduce(energy_l, energy_g, nsp+2, mnpr, opsum, 0, ncomw, nerr)
 
     if( nrank == 0 ) then

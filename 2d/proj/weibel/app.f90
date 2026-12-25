@@ -338,7 +338,7 @@ contains
          & ndim, np, nsp, nxgs, nxge, nygs, nyge, nys, nye, &
          & mnpr, ncomw, opsum, nerr, delx, delt, c, q, r, gfac)
     call sort__init( &
-         & ndim, np, nsp, nxgs, nxge, nygs, nyge, nys, nye)
+         & ndim, np, nsp, nxgs, nxge, nygs, nyge, nys, nye, delx)
     call io__init( &
          & ndim, np, nsp, nxgs, nxge, nygs, nyge, nys, nye, &
          & nproc, nrank, delx, delt, c, q, r, datadir)
@@ -530,8 +530,8 @@ contains
     do isp = 1, nsp
        energy_l(isp) = vene(isp)
     end do
-    energy_l(nsp+1) = efield / (8*pi)
-    energy_l(nsp+2) = bfield / (8*pi)
+    energy_l(nsp+1) = efield / (8*pi) * delx**2
+    energy_l(nsp+2) = bfield / (8*pi) * delx**2
     call MPI_Reduce(energy_l, energy_g, nsp+2, mnpr, opsum, 0, ncomw, nerr)
 
     if( nrank == 0 ) then

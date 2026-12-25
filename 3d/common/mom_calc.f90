@@ -243,11 +243,11 @@ contains
           jh = floor(up(2,ii,j,k,isp)*d_delx-5d-1)
           kh = floor(up(3,ii,j,k,isp)*d_delx-5d-1)
 
-          dx = up(1,ii,j,k,isp)-5d-1-ih
+          dx = up(1,ii,j,k,isp)*d_delx-5d-1-ih
           dxm = 1d0-dx
-          dy = up(2,ii,j,k,isp)-5d-1-jh
+          dy = up(2,ii,j,k,isp)*d_delx-5d-1-jh
           dym = 1d0-dy
-          dz = up(3,ii,j,k,isp)-5d-1-kh
+          dz = up(3,ii,j,k,isp)*d_delx-5d-1-kh
           dzm = 1d0-dz
 
           gam = 1d0/sqrt(1d0+(+up(4,ii,j,k,isp)*up(4,ii,j,k,isp) &

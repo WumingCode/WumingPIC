@@ -294,8 +294,8 @@ contains
     pi   = 4*atan(1.0D0)
     vti  = sqrt(2*temp/r(1))
     vte  = sqrt(2*temp*rtemp/r(2))
-    vai  = abs(fge*r(1)*c/q(1))/sqrt(4*pi*r(1)*n0) * r(2)/r(1)
-    vae  = abs(fge*r(2)*c/q(2))/sqrt(4*pi*r(2)*n0)
+    vai  = abs(fge*r(1)*c/q(1))/sqrt(4*pi*r(1)*n0/delx**2) * r(2)/r(1)
+    vae  = abs(fge*r(2)*c/q(2))/sqrt(4*pi*r(2)*n0/delx**2)
     fpi  = fpe * sqrt(r(2)/r(1))
     fgi  = fge * r(2)/r(1)
 

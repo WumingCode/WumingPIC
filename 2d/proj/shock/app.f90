@@ -369,7 +369,7 @@ contains
          & ndim, np, nsp, nxgs, nxge, nygs, nyge, nys, nye, &
          & mnpr, ncomw, opsum, nerr, delx, delt, c, q, r, gfac)
     call sort__init( &
-         & ndim, np, nsp, nxgs, nxge, nygs, nyge, nys, nye)
+         & ndim, np, nsp, nxgs, nxge, nygs, nyge, nys, nye, delx)
     call io__init( &
          & ndim, np, nsp, nxgs, nxge, nygs, nyge, nys, nye, &
          & nproc, nrank, delx, delt, c, q, r, datadir)
@@ -717,7 +717,7 @@ contains
     !
 
     ! * number of particles injected into the entire system
-    pflux = n0 * abs(v0) * delt * delx * (nyge - nygs + 1)
+    pflux = n0 * abs(v0) * delt / delx * (nyge - nygs + 1)
     nginj = int(pflux)
     if( uniform_rand() < pflux - int(pflux) ) then
        nginj = nginj + 1
